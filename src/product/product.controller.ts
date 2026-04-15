@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, UseGuards } from '@nestjs/common';
 import { ProductService } from './product.service';
 import { Product } from './entities/product.entity';
 import { ProductDto } from './dto/product.dto';
@@ -7,14 +7,16 @@ import { RoleGaurd } from 'src/auth/gaurds/roles.gaurd';
 import { Roles } from 'src/auth/decorators/roles.decorator';
 import { UserRole } from 'src/auth/entities/user.entity';
 import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
+import { FindProductQueryDto } from './dto/find-product.dto';
+import { PaginationResponse } from 'src/common/interface/pagination-response.interface';
 
 @Controller('product')
 export class ProductController {
     constructor(private readonly productService: ProductService) { }
     @Get()
     @HttpCode(HttpStatus.OK)
-    findAll() {
-        return this.productService.finAll()
+    findAll(@Query() query: FindProductQueryDto): Promise<PaginationResponse<Product>> {
+        return this.productService.finAll(query)
     }
 
     @UseGuards(JwtAuthGaurd, RoleGaurd)

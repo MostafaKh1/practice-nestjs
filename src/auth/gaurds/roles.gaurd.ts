@@ -7,13 +7,16 @@ import { Observable } from "rxjs";
 
 @Injectable()
 export class RoleGaurd implements CanActivate {
-    constructor(private reflector: Reflector) {}
+    constructor(private reflector: Reflector) { }
     canActivate(context: ExecutionContext): boolean | Promise<boolean> | Observable<boolean> {
         const requiredRole = this.reflector.getAllAndOverride<UserRole[]>(ROLES_KEY,
             [
                 context.getHandler(),
                 context.getClass()]
         )
+
+        console.log('context', context)
+        console.log('context.switchToHttp().getRequest()', context.switchToHttp().getRequest())
 
         if (!requiredRole) {
             return true

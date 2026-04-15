@@ -7,6 +7,7 @@ import { CurrentUser } from './decorators/current-user.decorator';
 import { Roles } from './decorators/roles.decorator';
 import { UserRole } from './entities/user.entity';
 import { RoleGaurd } from './gaurds/roles.gaurd';
+import { LoginThrottlerGaurd } from './gaurds/login.throttler.gaurd';
 
 @Controller('auth')
 export class AuthController {
@@ -19,6 +20,7 @@ export class AuthController {
 
 
     @Post('login')
+    @UseGuards(LoginThrottlerGaurd)
     login(@Body() LoginDto: LoginDto) {
         return this.AuthService.login(LoginDto)
     }
