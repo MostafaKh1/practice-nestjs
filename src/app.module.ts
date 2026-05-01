@@ -11,6 +11,8 @@ import { AuthModule } from './auth/auth.module';
 import { User } from './auth/entities/user.entity';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { CacheModule } from '@nestjs/cache-manager';
+import { FileUploadModule } from './file-upload/file-upload.module';
+import { File } from './file-upload/entities/file.entity';
 
 @Module({
   imports: [
@@ -20,6 +22,11 @@ import { CacheModule } from '@nestjs/cache-manager';
         limit: 7,
       },
     ]),
+
+    ConfigModule.forRoot({
+      isGlobal: true,
+
+    }),
 
     CacheModule.register({
       isGlobal: true,
@@ -33,11 +40,11 @@ import { CacheModule } from '@nestjs/cache-manager';
       username: 'postgres',
       password: '1234',
       database: 'nestjs-pro',
-      entities: [Product, User],
+      entities: [Product, User, File],
       synchronize: true
     }),
 
-    UserModule, ProductModule, AuthModule],
+    UserModule, ProductModule, AuthModule, FileUploadModule],
   controllers: [AppController],
   providers: [AppService],
 })
